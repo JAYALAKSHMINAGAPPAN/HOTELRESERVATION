@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BJ Hotel – Beach Resort</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #87CEEB, #FFF8DC);
+    }
+
+    header {
+        background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+        background-size: cover;
+        background-position: center;
+        color: white;
+        text-align: center;
+        padding: 50px;
+    }
+
+    header h1 {
+        font-size: 42px;
+        margin: 0;
+    }
+
+    .container {
+        width: 90%;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        color: #0077b6;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        background: #0077b6;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #005f8a;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .stat-box {
+        flex: 1 1 45%;
+        background: #e0f7fa;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BJ Hotel</h1>
+    <p>Beachside Luxury Stay 🌴</p>
+</header>
+
+<div class="container">
+
+    <!-- LOGIN / SIGNUP -->
+    <div class="card" id="loginPage">
+        <h2>Login / Signup</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- HOTEL PAGE -->
+    <div class="card hidden" id="hotelPage">
+        <h2>Hotel Information</h2>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Total Rooms Available</h3>
+                <p id="availableRooms">30</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Total Rooms Booked</h3>
+                <p id="bookedRooms">0</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Parking Slot</h3>
+                <p>Available 🚗</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Emergency Room</h3>
+                <p>24/7 Medical Support 🚑</p>
+            </div>
+        </div>
+
+        <!-- ROOM PRICE DETAILS -->
+        <h2>Room Types & Price (Per Day)</h2>
+        <ul>
+            <li>Luxury Room – ₹5000</li>
+            <li>AC Room – ₹2000</li>
+            <li>Non‑AC Room – ₹1000</li>
+        </ul>
+
+        <!-- BOOKING -->
+        <h2>Book Your Room</h2>
+
+        <select id="roomType">
+            <option>Select Room Type</option>
+            <option>Luxury</option>
+            <option>AC</option>
+            <option>Non‑AC</option>
+        </select>
+
+        <input type="number" id="rooms" placeholder="Number of Rooms">
+
+        <select id="food">
+            <option>Food Preference</option>
+            <option>Veg</option>
+            <option>Non‑Veg</option>
+            <option>Veg & Non‑Veg</option>
+        </select>
+
+        <select id="parking">
+            <option>Parking Slot Required?</option>
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <button onclick="bookRoom()">Confirm Booking</button>
+    </div>
+
+</div>
+
+<script>
+    let totalRooms = 30;
+    let bookedRooms = 0;
+
+    function login() {
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+
+        if (user !== "" && pass !== "") {
+            alert("Welcome to BJ Hotel 🌊");
+            document.getElementById("loginPage").classList.add("hidden");
+            document.getElementById("hotelPage").classList.remove("hidden");
+        } else {
+            alert("Please enter username and password");
+        }
+    }
+
+    function bookRoom() {
+        let rooms = Number(document.getElementById("rooms").value);
+        let roomType = document.getElementById("roomType").value;
+
+        if (roomType === "Select Room Type" || rooms <= 0) {
+            alert("Please select room type and valid room count");
+            return;
+        }
+
+        if (bookedRooms + rooms > totalRooms) {
+            alert("Rooms not available");
+            return;
+        }
+
+        bookedRooms += rooms;
+        document.getElementById("bookedRooms").innerText = bookedRooms;
+        document.getElementById("availableRooms").innerText = totalRooms - bookedRooms;
+
+        alert("Booking Successful!\nEnjoy your stay at BJ Hotel 🏖️");
+    }
+</script>
+
+</body>
+</html>
